@@ -34,3 +34,62 @@ You can check out [the Next.js GitHub repository](https://github.com/vercel/next
 The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+
+
+ai-chatbot/
+│
+├─ prisma/
+│  └─ schema.prisma
+│
+├─ src/
+│  ├─ app/
+│  │  ├─ api/
+│  │  │  ├─ chats/
+│  │  │  │  ├─ route.ts
+│  │  │  │  └─ [chatId]/
+│  │  │  │     └─ route.ts
+│  │  │  │
+│  │  │  └─ chat/
+│  │  │     └─ route.ts
+│  │  │
+│  │  ├─ chat/
+│  │  │  └─ [chatId]/
+│  │  │     └─ page.tsx
+│  │  │
+│  │  ├─ layout.tsx
+│  │  └─ page.tsx
+│  │
+│  ├─ components/
+│  │  ├─ chat/
+│  │  │  ├─ message-list.tsx
+│  │  │  ├─ message-item.tsx
+│  │  │  └─ chat-input.tsx
+│  │  │
+│  │  ├─ sidebar/
+│  │  │  ├─ sidebar.tsx
+│  │  │  ├─ chat-list.tsx
+│  │  │  └─ chat-item.tsx
+│  │
+│  ├─ lib/
+│  │  ├─ prisma.ts
+│  │  ├─ gemini.ts
+│  │  └─ stream.ts
+│  │
+│  └─ types/
+│     └─ chat.ts
+│
+├─ .env.local
+├─ package.json
+└─ next.config.js
+
+
+Whenever you update your prisma/schema.prisma file, remember to run:
+
+Bash
+npx prisma migrate dev --name init
+
+
+components/chat/message-items.tsx
+sidebar/chat-list.tsx
+sidebar/chat-items.tsx
+

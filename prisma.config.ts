@@ -2,6 +2,7 @@
 // npm install --save-dev prisma dotenv
 import "dotenv/config";
 import { defineConfig } from "prisma/config";
+// import { env } from "process";
 
 export default defineConfig({
   schema: "prisma/schema.prisma",
@@ -9,6 +10,7 @@ export default defineConfig({
     path: "prisma/migrations",
   },
   datasource: {
-    url: process.env["DATABASE_URL"],
+    // Default to DATABASE_URL. If needed, set PRISMA_MIGRATE_URL to a direct DB URL.
+    url: process.env.PRISMA_MIGRATE_URL ?? process.env.DATABASE_URL,
   },
 });
